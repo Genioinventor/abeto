@@ -257,3 +257,56 @@ body, body[data-theme] {
   --sans: 'Instrument Sans', system-ui, sans-serif !important;
   --mono: 'Instrument Sans', system-ui, sans-serif !important;
 }
+
+/* Copper details: frames, rules, badges and step numerals. Red stays the main action color. */
+:root {
+  --dcx-copper-ink: var(--dcx-copper-deep);
+  --dcx-copper-line: color-mix(in srgb, var(--dcx-copper-deep) 58%, transparent);
+  --dcx-copper-soft: color-mix(in srgb, var(--dcx-copper-deep) 10%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --dcx-copper-ink: var(--dcx-copper);
+    --dcx-copper-line: color-mix(in srgb, var(--dcx-copper) 55%, transparent);
+    --dcx-copper-soft: color-mix(in srgb, var(--dcx-copper) 12%, transparent);
+  }
+}
+.brand-icon {
+  border: 1px solid var(--dcx-copper-line) !important;
+  border-radius: 10px !important;
+  padding: 3px !important;
+  background-color: var(--dcx-copper-soft) !important;
+}
+.brand-tag, .chip, .chip-open {
+  border: 1px solid var(--dcx-copper-line) !important;
+  color: var(--dcx-copper-ink) !important;
+  background-color: var(--dcx-copper-soft) !important;
+}
+.eyebrow {
+  color: var(--dcx-copper-ink) !important;
+}
+.hero h1, .page-title, .form-card h1, .section-head h2 {
+  text-decoration: underline !important;
+  text-decoration-color: var(--dcx-copper-ink) !important;
+  text-decoration-thickness: 1.5px !important;
+  text-underline-offset: 8px !important;
+}
+.hero-scene canvas, .tree-stage canvas {
+  box-shadow: 0 0 0 1px var(--dcx-copper-line) !important;
+  border-radius: 18px;
+}
+.step-num {
+  color: var(--dcx-copper-ink) !important;
+  background-color: var(--dcx-copper-soft) !important;
+  border: 1px solid var(--dcx-copper-line) !important;
+}
+.card.step, .form-card, .countdown-card, .gift-form-card {
+  border-top: 2px solid var(--dcx-copper-ink) !important;
+}
+.icon-btn:hover {
+  border-color: var(--dcx-copper-ink) !important;
+  color: var(--dcx-copper-ink) !important;
+}
+.toast {
+  border: 1px solid var(--dcx-copper-line) !important;
+}
