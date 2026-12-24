@@ -2,23 +2,23 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 
 /** Colores de regalo compartidos con la interfaz. */
 export const GIFT_HEX = {
-  red: '#d64545',
-  green: '#2f8f5b',
-  gold: '#e0a93b',
-  blue: '#3f6fb5',
-  pink: '#d96a8a',
-  purple: '#7b5bb5',
-  teal: '#22a6a1',
+  red: '#ff6257',
+  green: '#1f66a8',
+  gold: '#c99578',
+  blue: '#1f66a8',
+  pink: '#ff6257',
+  purple: '#9aa6b6',
+  teal: '#1f66a8',
 };
 
 /** Paletas de cada estilo de árbol. */
 export const TREE_STYLES = {
-  classic: { top: '#4aa673', mid: '#2f8556', low: '#1f6b45', trunk: '#6f4424', emissive: '#0a3a22', glow: 0.05 },
-  snow: { top: '#f4fafc', mid: '#d8eaf2', low: '#b6d4e2', trunk: '#7d7366', emissive: '#6aa4c4', glow: 0.12 },
-  rose: { top: '#f6a3bd', mid: '#dd7393', low: '#b8506f', trunk: '#6e3f4a', emissive: '#7a2040', glow: 0.12 },
-  gold: { top: '#ffe391', mid: '#e3ac40', low: '#b07a1f', trunk: '#5c3d1a', emissive: '#8a5a00', glow: 0.14 },
-  neon: { top: '#57f2d4', mid: '#22cbb0', low: '#0f8f7a', trunk: '#123b3a', emissive: '#2de1c2', glow: 0.6 },
-  midnight: { top: '#8fa4e6', mid: '#556bb5', low: '#2f3f7c', trunk: '#3a3f56', emissive: '#1a2a6a', glow: 0.3 },
+  classic: { top: '#1f66a8', mid: '#1f66a8', low: '#174f84', trunk: '#8a5a3e', emissive: '#174f84', glow: 0.05 },
+  snow: { top: '#fbfcfe', mid: '#e5e9ee', low: '#d5dce4', trunk: '#8a5a3e', emissive: '#6db8ff', glow: 0.12 },
+  rose: { top: '#d5dce4', mid: '#ff6257', low: '#b3261e', trunk: '#b3261e', emissive: '#b3261e', glow: 0.12 },
+  gold: { top: '#d5dce4', mid: '#c99578', low: '#8a5a3e', trunk: '#8a5a3e', emissive: '#8a5a3e', glow: 0.14 },
+  neon: { top: '#6db8ff', mid: '#1f66a8', low: '#1f66a8', trunk: '#174f84', emissive: '#1f66a8', glow: 0.6 },
+  midnight: { top: '#6db8ff', mid: '#9aa6b6', low: '#1f66a8', trunk: '#273140', emissive: '#174f84', glow: 0.3 },
 };
 
 const SHAPES = {
@@ -31,11 +31,11 @@ const SHAPES = {
 const TOPPERS = ['star', 'snowflake', 'heart', 'none'];
 
 const GROUND = {
-  midnight: '#0c2a2a',
-  aurora: '#111638',
-  rose: '#2a1626',
-  ember: '#2a1a12',
-  snow: '#e6eef4',
+  midnight: '#174f84',
+  aurora: '#192331',
+  rose: '#174f84',
+  ember: '#8f1c16',
+  snow: '#e5e9ee',
 };
 
 const TIERS = [
@@ -144,7 +144,7 @@ export function createTreeScene(container, options = {}) {
   const treeGroup = new THREE.Group();
   pivot.add(treeGroup);
 
-  const trunkMat = new THREE.MeshStandardMaterial({ color: '#6f4424', roughness: 0.85, metalness: 0 });
+  const trunkMat = new THREE.MeshStandardMaterial({ color: '#8a5a3e', roughness: 0.85, metalness: 0 });
   const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.37, 0.95, 12), trunkMat);
   trunk.position.y = 0.475;
   trunk.castShadow = true;
@@ -154,7 +154,7 @@ export function createTreeScene(container, options = {}) {
   const coneMats = {};
   for (const key of ['top', 'mid', 'low']) {
     coneMats[key] = new THREE.MeshStandardMaterial({
-      color: '#2f8556',
+      color: '#1f66a8',
       roughness: 0.62,
       metalness: 0.05,
       flatShading: true,
@@ -214,7 +214,7 @@ export function createTreeScene(container, options = {}) {
     ball.castShadow = false;
     ornamentGroup.add(ball);
 
-    const capMat = new THREE.MeshStandardMaterial({ color: '#f2c14e', metalness: 0.75, roughness: 0.3 });
+    const capMat = new THREE.MeshStandardMaterial({ color: '#c99578', metalness: 0.75, roughness: 0.3 });
     const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.07, 8), capMat);
     cap.position.set(slot.x * scale, slot.y + r + 0.03, slot.z * scale);
     ornamentGroup.add(cap);
@@ -228,7 +228,7 @@ export function createTreeScene(container, options = {}) {
     ornamentGroup = new THREE.Group();
     const list = (gifts || []).slice(0, 24);
     if (list.length === 0) {
-      const palette = ['#f2c14e', '#e05555', '#8fb4ff', '#fff2dc', '#ff9ab5', '#5fd39a'];
+      const palette = ['#c99578', '#ff6257', '#8fd0ff', '#e5e9ee', '#d5dce4', '#6db8ff'];
       ORNAMENT_SLOTS.slice(0, 15).forEach((slot, i) => addOrnament(slot, palette[i % palette.length], false));
     } else {
       list.forEach((gift, i) => {
@@ -269,8 +269,8 @@ export function createTreeScene(container, options = {}) {
     });
     geo.center();
     const mat = new THREE.MeshStandardMaterial({
-      color: '#ffd15c',
-      emissive: '#ff9d2e',
+      color: '#c99578',
+      emissive: '#c99578',
       emissiveIntensity: 1.15,
       metalness: 0.45,
       roughness: 0.3,
@@ -283,8 +283,8 @@ export function createTreeScene(container, options = {}) {
   function buildSnowflake() {
     const group = new THREE.Group();
     const mat = new THREE.MeshStandardMaterial({
-      color: '#dff3ff',
-      emissive: '#7fc4ff',
+      color: '#e5e9ee',
+      emissive: '#6db8ff',
       emissiveIntensity: 0.7,
       metalness: 0.4,
       roughness: 0.3,
@@ -303,8 +303,8 @@ export function createTreeScene(container, options = {}) {
   function buildHeart() {
     const group = new THREE.Group();
     const mat = new THREE.MeshStandardMaterial({
-      color: '#ff6b8b',
-      emissive: '#c22a55',
+      color: '#ff7b70',
+      emissive: '#b3261e',
       emissiveIntensity: 0.6,
       metalness: 0.25,
       roughness: 0.3,
@@ -345,7 +345,7 @@ export function createTreeScene(container, options = {}) {
     }
     giftsGroup = new THREE.Group();
     const ribbonMat = new THREE.MeshStandardMaterial({
-      color: '#e9b84c',
+      color: '#c99578',
       metalness: 0.55,
       roughness: 0.3,
     });

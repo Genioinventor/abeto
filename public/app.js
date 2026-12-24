@@ -9,13 +9,13 @@ const SUPABASE_KEY = 'sb_publishable_4iqbKCqJYCnnZDGXprA2Jg_38EBD9la';
 /* ---------- Paleta y opciones ---------- */
 
 const GIFT_COLORS = {
-  red: { hex: '#d64545', dark: '#9e2d2d', light: '#f07b7b', label: 'colorRed' },
-  green: { hex: '#2f8f5b', dark: '#1c5e3b', light: '#5fc28a', label: 'colorGreen' },
-  gold: { hex: '#e0a93b', dark: '#9c711f', light: '#ffd67a', label: 'colorGold' },
-  blue: { hex: '#3f6fb5', dark: '#284a80', light: '#7aa6e8', label: 'colorBlue' },
-  pink: { hex: '#d96a8a', dark: '#9c3f5c', light: '#f59ab4', label: 'colorPink' },
-  purple: { hex: '#7b5bb5', dark: '#4f3780', light: '#ad92e6', label: 'colorPurple' },
-  teal: { hex: '#22a6a1', dark: '#14706d', light: '#6fe0d8', label: 'colorTeal' },
+  red: { hex: '#ff6257', dark: '#b3261e', light: '#ff7b70', label: 'colorRed' },
+  green: { hex: '#1f66a8', dark: '#174f84', light: '#6db8ff', label: 'colorGreen' },
+  gold: { hex: '#c99578', dark: '#8a5a3e', light: '#c99578', label: 'colorGold' },
+  blue: { hex: '#1f66a8', dark: '#1f66a8', light: '#6db8ff', label: 'colorBlue' },
+  pink: { hex: '#ff6257', dark: '#b3261e', light: '#ff7b70', label: 'colorPink' },
+  purple: { hex: '#9aa6b6', dark: '#4a5767', light: '#6db8ff', label: 'colorPurple' },
+  teal: { hex: '#1f66a8', dark: '#174f84', light: '#6db8ff', label: 'colorTeal' },
 };
 const COLOR_IDS = Object.keys(GIFT_COLORS);
 
@@ -50,11 +50,11 @@ const DEFAULT_STYLE = { theme: 'midnight', tree: 'classic', topper: 'star', shap
 
 const STYLE_OPTIONS = {
   theme: [
-    { id: 'midnight', label: 'themeMidnight', swatch: 'background:linear-gradient(135deg,#0c2f33,#07161c 55%,#3a1f2a)' },
-    { id: 'aurora', label: 'themeAurora', swatch: 'background:linear-gradient(135deg,#123b52,#1b1d5c 55%,#5a2a86)' },
-    { id: 'rose', label: 'themeRose', swatch: 'background:linear-gradient(135deg,#4a1f3a,#2a1424 55%,#7a3555)' },
-    { id: 'ember', label: 'themeEmber', swatch: 'background:linear-gradient(135deg,#4a2412,#2a140e 55%,#8a3a1a)' },
-    { id: 'snow', label: 'themeSnow', swatch: 'background:linear-gradient(135deg,#f4fafc,#c9e0ec 55%,#eef5f9)' },
+    { id: 'midnight', label: 'themeMidnight', swatch: 'background:linear-gradient(135deg,#174f84,#0a0f16 55%,#8f1c16)' },
+    { id: 'aurora', label: 'themeAurora', swatch: 'background:linear-gradient(135deg,#192331,#174f84 55%,#1f66a8)' },
+    { id: 'rose', label: 'themeRose', swatch: 'background:linear-gradient(135deg,#8f1c16,#174f84 55%,#b3261e)' },
+    { id: 'ember', label: 'themeEmber', swatch: 'background:linear-gradient(135deg,#8f1c16,#8f1c16 55%,#b3261e)' },
+    { id: 'snow', label: 'themeSnow', swatch: 'background:linear-gradient(135deg,#fbfcfe,#d5dce4 55%,#fbfcfe)' },
   ],
   tree: [
     { id: 'classic', label: 'treeClassic' },
@@ -234,7 +234,7 @@ function applyTheme(theme) {
   const id = THEME_IDS.includes(theme) ? theme : 'midnight';
   document.body.dataset.theme = id;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', id === 'snow' ? '#eef5f9' : '#06151a');
+  if (meta) meta.setAttribute('content', id === 'snow' ? '#fbfcfe' : '#0a0f16');
 }
 
 /* ---------- Avisos y modales ---------- */
@@ -277,7 +277,7 @@ async function copyText(text) {
 function launchConfetti() {
   const colors = Object.values(GIFT_COLORS)
     .map((c) => c.hex)
-    .concat(['#ffd67a', '#ffffff']);
+    .concat(['#c99578', '#ffffff']);
   for (let i = 0; i < 44; i++) {
     const p = document.createElement('span');
     p.className = 'confetti';
